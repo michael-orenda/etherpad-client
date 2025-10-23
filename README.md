@@ -318,31 +318,6 @@ See `LICENSE` for details.
 
 ---
 
-## 🏁 Publishing to Packagist
-
-1. Push your code to GitHub:
-
-```bash
-git init
-git add .
-git commit -m "Initial release: Etherpad client with permissions"
-git branch -M main
-git remote add origin https://github.com/michaelorenda/etherpad-client.git
-git push origin main
-```
-
-2. Go to [https://packagist.org/packages/submit](https://packagist.org/packages/submit)
-
-3. Paste your GitHub repo URL and click **Submit**.
-
-Your package will then be installable via:
-
-```bash
-composer require michaelorenda/etherpad-client
-```
-
----
-
 ## ❤️ Credits
 
 Developed by [Michael Orenda](https://github.com/michael-orenda)  
