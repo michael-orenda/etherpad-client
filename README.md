@@ -16,7 +16,8 @@ This library provides a **simple PHP interface** to that API, and a **permission
 ## 🧩 Features
 
 ✅ Full Etherpad API support (create, read, update, delete pads)  
-✅ Laravel 12–ready via Service Provider  
+✅ Laravel 12–ready via Service Provider 
+✅ Optional **Eloquent integration** for Laravel projects  
 ✅ Simple permissions table (`pad_permissions`) for managing who can view/edit  
 ✅ Framework-agnostic — works with or without Laravel  
 ✅ Includes SQL migration + auto table creation helper  
@@ -269,6 +270,54 @@ if ($permissions->canEdit($padId, 1)) {
     echo "User #1 can edit pad: $padId";
 }
 ```
+---
+
+## 🧰 Using Permissions
+
+### 1. Using PDO (Framework-agnostic)
+
+```php
+use MichaelOrenda\Etherpad\PadPermissionManager;
+use PDO;
+
+$pdo = new PDO('mysql:host=localhost;dbname=mydb', 'user', 'pass');
+$permissions = new PadPermissionManager($pdo);
+
+// Grant a user edit permission
+$permissions->grant($padId, $userId, true, true);
+
+// Revoke a user
+$permissions->revoke($padId, $userId);
+
+// Check permissions
+$permissions->canEdit($padId, $userId);
+$permissions->canView($padId, $userId);
+```
+
+### 2. Using Eloquent (Laravel optional)
+
+```php
+use MichaelOrenda\Etherpad\PadPermissionEloquent;
+
+// Grant a user edit permission
+PadPermissionEloquent::grant($padId, $userId, true, true);
+
+// Revoke a user
+PadPermissionEloquent::revoke($padId, $userId);
+
+// Check permissions
+PadPermissionEloquent::canEdit($padId, $userId);
+PadPermissionEloquent::canView($padId, $userId);
+
+// List users for a pad
+$users = PadPermissionEloquent::listUsersForPad($padId);
+
+// List pads for a user
+$pads = PadPermissionEloquent::listPadsForUser($userId);
+```
+
+> 💡 **Tip:** Use PDO if you want a **framework-agnostic setup**, or Eloquent for **Laravel projects**.
+
 
 ---
 
@@ -308,6 +357,14 @@ database/
 examples/
  └── open_pad.php
 ```
+---
+
+## ✅ Summary
+
+- Use **PadPermissionManager** for PDO-based universal access  
+- Use **PadPermissionEloquent** for Laravel ORM integration  
+- Supports **view** and **edit** per-user permissions  
+- Fully compatible with **Laravel 12**, or any PHP project  
 
 ---
 
