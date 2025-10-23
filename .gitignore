@@ -1,0 +1,38 @@
+# Composer dependencies
+/vendor/
+
+# Laravel / PHP cache and logs (optional if using Laravel for examples)
+bootstrap/cache/*
+storage/*
+.env
+.env.*.backup
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+*.idea/
+*.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Node / JS artifacts (if you ever use them)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# PHPStorm / JetBrains
+.idea/
+*.iml
+
+# PHPUnit cache & coverage reports
+.phpunit.result.cache
+coverage/
+build/
+
+# Temporary / swap files
+*.swp
+*.tmp
+*.bak
+*.log
